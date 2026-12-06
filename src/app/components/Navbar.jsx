@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,11 +19,9 @@ export default function Navbar() {
         <Link href="/" className="text-xl font-bold">
           Muhammad Resyan Azril Pratama
         </Link>
-
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {menu.map((item) => {
             let kelas = "text-gray-200 hover:text-white";
-
             if (pathname === item.href) {
               kelas = "font-bold text-white underline underline-offset-8";
             }
