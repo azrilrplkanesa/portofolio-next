@@ -14,8 +14,8 @@ function validasiForm(form) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
     errorBaru.email = "Masukkan alamat email yang valid.";
   }
-  if (form.telepon.replace(/\D/g, "").length < 10) {
-    errorBaru.telepon = "Nomor HP minimal 10 angka.";
+  if (form.hp.replace(/\D/g, "").length < 10) {
+    errorBaru.hp = "Nomor HP minimal 10 angka.";
   }
   if (form.keperluan === "") {
     errorBaru.keperluan = "Pilih salah satu keperluan.";
@@ -28,22 +28,21 @@ function validasiForm(form) {
 }
 
 export default function FormKontak() {
-  const [form, setForm] = useState({
-    nama: "",
-    email: "",
-    telepon: "",
-    keperluan: "",
-    pesan: "",
-  });
+  const [nama, setNama] = useState("");
+  const [email, setEmail] = useState("");
+  const [hp, setHp] = useState("");
+  const [keperluan, setKeperluan] = useState("");
+  const [pesan, setPesan] = useState("");
   const [error, setError] = useState({});
   const [sudahDikirim, setSudahDikirim] = useState(false);
   const [berhasil, setBerhasil] = useState(false);
 
-  function ubahIsian(e) {
-    const { name, value } = e.target;
-    const formBaru = { ...form, [name]: value };
+  const form = { nama, email, hp, keperluan, pesan };
 
-    setForm(formBaru);
+  function ubahIsian(kolom, nilai, setNilai) {
+    const formBaru = { ...form, [kolom]: nilai };
+
+    setNilai(nilai);
     setBerhasil(false);
     if (sudahDikirim) {
       setError(validasiForm(formBaru));
@@ -68,10 +67,9 @@ export default function FormKontak() {
           type="text"
           id="nama"
           name="nama"
-          value={form.nama}
-          onChange={ubahIsian}
+          value={nama}
+          onChange={(e) => ubahIsian("nama", e.target.value, setNama)}
           placeholder="Contoh: Budi Santoso"
-          required
           className={kelasInput}
         />
         {error.nama && (
@@ -88,10 +86,9 @@ export default function FormKontak() {
           type="email"
           id="email"
           name="email"
-          value={form.email}
-          onChange={ubahIsian}
+          value={email}
+          onChange={(e) => ubahIsian("email", e.target.value, setEmail)}
           placeholder="nama@gmail.com"
-          required
           className={kelasInput}
         />
         {error.email && (
@@ -101,21 +98,20 @@ export default function FormKontak() {
         )}
       </div>
       <div>
-        <label htmlFor="telepon" className="block text-sm font-semibold">
+        <label htmlFor="hp" className="block text-sm font-semibold">
           Nomor HP
         </label>
         <input
           type="tel"
-          id="telepon"
-          name="telepon"
-          value={form.telepon}
-          onChange={ubahIsian}
+          id="hp"
+          name="hp"
+          value={hp}
+          onChange={(e) => ubahIsian("hp", e.target.value, setHp)}
           placeholder="Contoh: 081234567890"
-          required
           className={kelasInput}
         />
-        {error.telepon && (
-          <p className="mt-1 text-sm text-aksen">{error.telepon}</p>
+        {error.hp && (
+          <p className="mt-1 text-sm text-aksen">{error.hp}</p>
         )}
       </div>
       <div>
@@ -125,16 +121,17 @@ export default function FormKontak() {
         <select
           id="keperluan"
           name="keperluan"
-          value={form.keperluan}
-          onChange={ubahIsian}
-          required
+          value={keperluan}
+          onChange={(e) =>
+            ubahIsian("keperluan", e.target.value, setKeperluan)
+          }
           className={kelasInput}
         >
           <option value="" disabled>
             -- Pilih keperluan --
           </option>
-          <option value="kerja-sama">Kerja sama</option>
-          <option value="pertanyaan">Pertanyaan</option>
+          <option value="bertanya">Bertanya</option>
+          <option value="kerja-sama">Kerja sama proyek</option>
           <option value="lainnya">Lainnya</option>
         </select>
         {error.keperluan && (
@@ -149,10 +146,9 @@ export default function FormKontak() {
           id="pesan"
           name="pesan"
           rows={5}
-          value={form.pesan}
-          onChange={ubahIsian}
+          value={pesan}
+          onChange={(e) => ubahIsian("pesan", e.target.value, setPesan)}
           placeholder="Tulis pesanmu di sini."
-          required
           className={kelasInput}
         />
         {error.pesan && (
@@ -165,18 +161,18 @@ export default function FormKontak() {
       >
         Kirim Pesan
       </button>
-      {berhasil && (
-        <p
-          role="status"
-          className="rounded-lg bg-green-50 p-3 text-sm text-green-800 dark:bg-green-950 dark:text-green-200"
-        >
-          Semua isian valid. Formulir berhasil diperiksa.
-        </p>
-      )}
       <p className="border-t border-gray-100 dark:border-slate-700 pt-3 text-xs text-gray-500 dark:text-gray-400">
         *Formulir belum mengirim pesan. Pengiriman pesan dipelajari di Minggu
         15.
       </p>
+      {berhasil && (
+        <p
+          role="status"
+          className="rounded-lg bg-green-100 p-3 text-green-800 dark:bg-green-900 dark:text-green-100"
+        >
+          Terima kasih, {nama}! Pesanmu sudah lolos pemeriksaan.
+        </p>
+      )}
     </form>
   );
 }
