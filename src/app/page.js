@@ -24,9 +24,9 @@ export default function Home() {
 
       <section
         id="keahlian"
-        className="scroll-mt-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+        className="scroll-mt-6 rounded-2xl border border-gray-100 dark:border-transparent bg-white dark:bg-transparent p-6 dark:p-0 shadow-sm dark:shadow-none"
       >
-        <h2 className="mb-4 text-xl font-bold text-black">Keahlian</h2>
+        <h2 className="mb-4 text-xl font-bold text-black dark:text-white">Keahlian</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
           {skills.map((skill) => (
             <SkillCard key={skill.nama} nama={skill.nama} level={skill.level} />
@@ -35,7 +35,7 @@ export default function Home() {
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-bold text-utama">Proyek Terbaru</h2>
+        <h2 className="mb-4 text-2xl font-bold text-utama dark:text-sky-200">Proyek Terbaru</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {proyekTerbaru.map((item) => (
             <ProyekCard key={item.slug} proyek={item} />

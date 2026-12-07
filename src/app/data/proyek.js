@@ -18,7 +18,7 @@ export const proyek = [
     slug: "mobile-responsive-modul-2",
     judul: "Mobile Responsive MODUL 2",
     kategori: ["HTML", "CSS", "Responsive"],
-    minggu: "Minggu 04",
+    minggu: "Minggu 02",
     gambar: "/projek-2.png",
     gambarAlt: "Tangkapan layar Mobile Responsive MODUL 2",
     deskripsi:
@@ -33,7 +33,7 @@ export const proyek = [
     slug: "interactive-digital-profile-modul-3",
     judul: "Interactive Digital Profile MODUL 3",
     kategori: ["HTML", "CSS", "JavaScript"],
-    minggu: "Minggu 06",
+    minggu: "Minggu 03",
     gambar: "/projek-3.png",
     gambarAlt: "Tangkapan layar Interactive Digital Profile MODUL 3",
     deskripsi:
