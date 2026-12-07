@@ -22,7 +22,7 @@ export const proyek = [
     gambar: "/projek-2.png",
     gambarAlt: "Tangkapan layar Mobile Responsive MODUL 2",
     deskripsi:
-      "Latihan membuat website responsif dengan tampilan desktop maupun smartphone.",
+      "Latihan membuat website responsif dengan Flexbox untuk tampilan desktop maupun smartphone.",
     fitur: [
       "Mengatur tata letak dengan Flexbox",
       "Menerapkan desain responsif",

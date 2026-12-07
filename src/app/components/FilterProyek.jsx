@@ -16,7 +16,9 @@ export default function FilterProyek({ proyek }) {
   const hasil = proyek.filter((p) => {
     const cocokKategori =
       kategori === "Semua" || p.kategori.includes(kategori);
-    const cocokKata = p.judul.toLowerCase().includes(kataKecil);
+    const cocokKata =
+      p.judul.toLowerCase().includes(kataKecil) ||
+      p.deskripsi.toLowerCase().includes(kataKecil);
     return cocokKategori && cocokKata;
   });
 
@@ -38,14 +40,28 @@ export default function FilterProyek({ proyek }) {
         <label htmlFor="cari" className="block font-semibold">
           Cari proyek
         </label>
-        <input
-          type="text"
-          id="cari"
-          value={kata}
-          onChange={(e) => setKata(e.target.value)}
-          placeholder="Contoh: kalkulator"
-          className="mt-1 w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-2 md:w-80"
-        />
+        <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <input
+            type="text"
+            id="cari"
+            value={kata}
+            onChange={(e) => setKata(e.target.value)}
+            placeholder="Contoh: kalkulator"
+            className="w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-2 md:w-80"
+          />
+          {kata && (
+            <button
+              type="button"
+              onClick={() => setKata("")}
+              className="rounded-lg border border-utama dark:border-sky-200 px-4 py-2 text-sm font-semibold text-utama dark:text-sky-200"
+            >
+              Hapus pencarian
+            </button>
+          )}
+        </div>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-300" aria-live="polite">
+          Jumlah hasil: {hasil.length}
+        </p>
       </div>
       <div className="mt-6 grid gap-6 md:grid-cols-3">
         {hasil.map((item) => (
