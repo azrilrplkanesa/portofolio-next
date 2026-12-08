@@ -33,3 +33,16 @@ Menyimpan pesan yang dikirim melalui form kontak.
 | `pesan` | `text` | Isi pesan. |
 
 RLS aktif. Tanpa policy pembacaan, pengunjung tidak dapat membaca pesan. Policy `INSERT` untuk pengiriman pesan dibuat pada materi Minggu 15.
+
+## Tabel `skills`
+
+Daftar keahlian Muhammad Resyan Azril Pratama.
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| `id` | `int8` | Primary key, nomor otomatis 1, 2, 3, ... |
+| `created_at` | `timestamptz` | Waktu baris dibuat, terisi otomatis dengan `now()`. |
+| `nama` | `text` | Nama keahlian. |
+| `level` | `text` | Dasar, Menengah, atau Mahir. |
+
+RLS aktif. Policy `Pengunjung boleh membaca keahlian`: peran `anon` boleh `SELECT` semua baris.
