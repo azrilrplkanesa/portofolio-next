@@ -14,8 +14,7 @@ export default function FilterProyek({ proyek }) {
   const [kata, setKata] = useState("");
   const kataKecil = kata.toLowerCase();
   const hasil = proyek.filter((p) => {
-    const cocokKategori =
-      kategori === "Semua" || p.kategori.includes(kategori);
+    const cocokKategori = kategori === "Semua" || p.kategori === kategori;
     const cocokKata =
       p.judul.toLowerCase().includes(kataKecil) ||
       p.deskripsi.toLowerCase().includes(kataKecil);

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Hero from "@/app/components/Hero";
+import FilterKeahlian from "@/app/components/FilterKeahlian";
 import ProyekCard from "@/app/components/ProyekCard";
-import SkillCard from "@/app/components/SkillCard";
-import { proyek } from "@/app/data/proyek";
+import { proyek } from "@/data/proyek";
 
 const skills = [
   { nama: "HTML", level: "Menengah" },
@@ -24,14 +24,10 @@ export default function Home() {
 
       <section
         id="keahlian"
-        className="scroll-mt-6 rounded-2xl border border-gray-100 dark:border-transparent bg-white dark:bg-transparent p-6 dark:p-0 shadow-sm dark:shadow-none"
+        className="scroll-mt-6"
       >
         <h2 className="mb-4 text-xl font-bold text-black dark:text-white">Keahlian</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-          {skills.map((skill) => (
-            <SkillCard key={skill.nama} nama={skill.nama} level={skill.level} />
-          ))}
-        </div>
+        <FilterKeahlian skills={skills} />
       </section>
 
       <section className="mt-10">

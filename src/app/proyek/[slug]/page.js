@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { proyek } from "@/app/data/proyek";
+import { proyek } from "@/data/proyek";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -47,7 +47,7 @@ export default async function DetailProyek({ params }) {
         {item.judul}
       </h1>
       <p className="mt-2 text-gray-600 dark:text-gray-300">
-        {item.kategori.join(", ")} · Dibuat di {item.minggu}
+        {item.kategori} · Dibuat di {item.minggu}
       </p>
       <Image
         src={item.gambar}

@@ -1,5 +1,5 @@
 import FilterProyek from "@/app/components/FilterProyek";
-import { proyek } from "@/app/data/proyek";
+import { proyek } from "@/data/proyek";
 
 export const metadata = {
   title: "Proyek",

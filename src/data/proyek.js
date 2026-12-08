@@ -2,14 +2,13 @@ export const proyek = [
   {
     slug: "junior-web-developer-modul-1",
     judul: "Junior Web Developer Industry Class MODUL 1",
-    kategori: ["HTML", "CSS", "CodePen"],
+    kategori: "HTML",
     minggu: "Minggu 01",
     gambar: "/projek1.png",
-    gambarAlt: "Tangkapan layar Junior Web Developer Industry Class MODUL 1",
     deskripsi:
-      "Portfolio pertama saya untuk mempelajari dasar-dasar pengembangan website menggunakan HTML dan CSS.",
+      "Portofolio pertama saya untuk mempelajari dasar-dasar pengembangan website menggunakan HTML dan CSS.",
     fitur: [
-      "Membuat halaman portfolio dengan HTML",
+      "Membuat halaman portofolio dengan HTML",
       "Mengatur tampilan menggunakan CSS",
       "Mencoba kode melalui CodePen",
     ],
@@ -17,10 +16,9 @@ export const proyek = [
   {
     slug: "mobile-responsive-modul-2",
     judul: "Mobile Responsive MODUL 2",
-    kategori: ["HTML", "CSS", "Responsive"],
+    kategori: "CSS",
     minggu: "Minggu 02",
     gambar: "/projek-2.png",
-    gambarAlt: "Tangkapan layar Mobile Responsive MODUL 2",
     deskripsi:
       "Latihan membuat website responsif dengan Flexbox untuk tampilan desktop maupun smartphone.",
     fitur: [
@@ -32,10 +30,9 @@ export const proyek = [
   {
     slug: "interactive-digital-profile-modul-3",
     judul: "Interactive Digital Profile MODUL 3",
-    kategori: ["HTML", "CSS", "JavaScript"],
+    kategori: "JavaScript",
     minggu: "Minggu 03",
     gambar: "/projek-3.png",
-    gambarAlt: "Tangkapan layar Interactive Digital Profile MODUL 3",
     deskripsi:
       "Profil digital interaktif dengan fitur pergantian tema dan modal kontak.",
     fitur: [
