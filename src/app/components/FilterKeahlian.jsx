@@ -2,13 +2,9 @@
 
 import { useState } from "react";
 import SkillCard from "@/app/components/SkillCard";
+import { Button } from "@/components/ui/button";
 
 const levels = ["Semua", "Dasar", "Menengah", "Mahir"];
-
-const tombolBiasa =
-  "rounded-full border border-primary px-4 py-1 text-sm font-semibold text-primary";
-const tombolAktif =
-  "rounded-full border border-aksen bg-aksen px-4 py-1 text-sm font-semibold text-white";
 
 export default function FilterKeahlian({ skills }) {
   const [levelTerpilih, setLevelTerpilih] = useState("Semua");
@@ -21,14 +17,14 @@ export default function FilterKeahlian({ skills }) {
     <div>
       <div className="mb-4 flex flex-wrap gap-2">
         {levels.map((level) => (
-          <button
+          <Button
             key={level}
             type="button"
+            variant={levelTerpilih === level ? "default" : "outline"}
             onClick={() => setLevelTerpilih(level)}
-            className={levelTerpilih === level ? tombolAktif : tombolBiasa}
           >
             {level}
-          </button>
+          </Button>
         ))}
       </div>
       <p className="mb-4 text-sm text-muted-foreground">

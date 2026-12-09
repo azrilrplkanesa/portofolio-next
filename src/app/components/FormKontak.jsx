@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const kelasInput =
   "mt-1 w-full rounded-lg border border-input bg-card p-2";
@@ -155,12 +156,12 @@ export default function FormKontak() {
           <p className="mt-1 text-sm text-aksen">{error.pesan}</p>
         )}
       </div>
-      <button
+      <Button
         type="submit"
-        className="rounded-lg bg-aksen px-5 py-2 text-sm font-semibold text-white"
+        size="lg"
       >
         Kirim Pesan
-      </button>
+      </Button>
       <p className="border-t border-border pt-3 text-xs text-muted-foreground">
         *Formulir belum mengirim pesan. Pengiriman pesan dipelajari di Minggu
         15.

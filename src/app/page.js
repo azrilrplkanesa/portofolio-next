@@ -4,25 +4,17 @@ import FilterKeahlian from "@/app/components/FilterKeahlian";
 import ProyekCard from "@/app/components/ProyekCard";
 import { supabase } from "@/lib/supabase";
 import { buttonVariants } from "@/components/ui/button";
-import { proyek as proyekLokal } from "@/data/proyek";
-
-const skills = [
-  { nama: "HTML", level: "Menengah" },
-  { nama: "CSS", level: "Menengah" },
-  { nama: "Git dan GitHub", level: "Dasar" },
-  { nama: "Desain poster dengan Canva", level: "Mahir" },
-  { nama: "JavaScript", level: "Dasar" },
-];
 
 export default async function Home() {
-  const { data: proyekTerbaru, error } =
-    process.env.NODE_ENV === "development"
-      ? { data: proyekLokal.slice(0, 3), error: null }
-      : await supabase
-          .from("projects")
-          .select("*")
-          .order("created_at", { ascending: true })
-          .limit(3);
+  const { data: skills, error: skillsError } = await supabase
+    .from("skills")
+    .select("*")
+    .order("id");
+  const { data: proyekTerbaru, error } = await supabase
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(3);
 
   return (
     <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-10">
@@ -36,7 +28,13 @@ export default async function Home() {
         className="scroll-mt-6"
       >
         <h2 className="mb-4 text-xl font-bold text-foreground">Keahlian</h2>
-        <FilterKeahlian skills={skills} />
+        {skillsError ? (
+          <p className="rounded-xl border border-dashed border-input p-6 text-center text-aksen">
+            Data keahlian gagal dimuat: {skillsError.message}
+          </p>
+        ) : (
+          <FilterKeahlian skills={skills ?? []} />
+        )}
       </section>
 
       <section className="mt-10">

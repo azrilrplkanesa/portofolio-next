@@ -4,13 +4,8 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/lib/supabase";
-import { proyek as proyekLokal } from "@/data/proyek";
 
 async function ambilProyek(slug) {
-  if (process.env.NODE_ENV === "development") {
-    return proyekLokal.find((item) => item.slug === slug) ?? null;
-  }
-
   const { data: item, error } = await supabase
     .from("projects")
     .select("*")

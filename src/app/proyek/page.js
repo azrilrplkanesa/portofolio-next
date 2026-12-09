@@ -1,6 +1,5 @@
 import FilterProyek from "@/app/components/FilterProyek";
 import { supabase } from "@/lib/supabase";
-import { proyek as proyekLokal } from "@/data/proyek";
 
 export const metadata = {
   title: "Proyek",
@@ -9,13 +8,10 @@ export const metadata = {
 };
 
 export default async function DaftarProyek() {
-  const { data: proyek, error } =
-    process.env.NODE_ENV === "development"
-      ? { data: proyekLokal, error: null }
-      : await supabase
-          .from("projects")
-          .select("*")
-          .order("created_at");
+  const { data: proyek, error } = await supabase
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: false });
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10">

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function Hero({ nama, tagline }) {
   return (
@@ -17,18 +19,18 @@ export default function Hero({ nama, tagline }) {
         </h1>
         <p className="mt-3 text-base text-muted-foreground">{tagline}</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
-          <a
-            href="#tentang"
-            className="rounded-lg bg-aksen px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-800"
+          <Link
+            href="/proyek"
+            className={buttonVariants({ size: "lg" })}
           >
-            Tentang Saya
-          </a>
-          <a
-            href="#keahlian"
-            className="rounded-lg border border-input px-5 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent"
+            Lihat Proyek
+          </Link>
+          <Link
+            href="/kontak"
+            className={buttonVariants({ variant: "outline", size: "lg" })}
           >
-            Lihat Keahlian
-          </a>
+            Hubungi Saya
+          </Link>
         </div>
       </div>
     </section>
