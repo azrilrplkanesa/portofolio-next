@@ -1,29 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default function ProyekCard({ proyek }) {
+  const gambar = proyek.gambar_url ?? proyek.gambar;
+  const kategori = Array.isArray(proyek.kategori)
+    ? proyek.kategori
+    : proyek.kategori.split(",").map((item) => item.trim());
+
   return (
     <Link
       href={`/proyek/${proyek.slug}`}
-      className="block overflow-hidden rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md"
+      className="block h-full rounded-xl hover:shadow-md"
     >
-      <Image
-        src={proyek.gambar}
-        alt={`Tangkapan layar ${proyek.judul}`}
-        width={640}
-        height={420}
-        loading="eager"
-        className="h-auto w-full"
-      />
-      <div className="p-5">
-        <div className="flex flex-wrap gap-2">
-          <span className="rounded-full bg-latar dark:bg-slate-700 px-3 py-1 text-xs font-semibold text-utama dark:text-sky-200">
-            {proyek.kategori}
-          </span>
-        </div>
-        <h3 className="mt-3 text-lg font-semibold text-utama dark:text-sky-200">{proyek.judul}</h3>
-        <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{proyek.deskripsi}</p>
-      </div>
+      <Card className="h-full">
+        <Image
+          src={gambar}
+          alt={`Tangkapan layar ${proyek.judul}`}
+          width={640}
+          height={420}
+          loading="eager"
+          className="h-auto w-full"
+        />
+        <CardHeader>
+          <div className="flex flex-wrap gap-2">
+            {kategori.map((item) => (
+              <Badge key={item} variant="secondary">
+                {item}
+              </Badge>
+            ))}
+          </div>
+          <CardTitle className="text-lg text-primary">
+            {proyek.judul}
+          </CardTitle>
+          <CardDescription>{proyek.deskripsi}</CardDescription>
+        </CardHeader>
+      </Card>
     </Link>
   );
 }

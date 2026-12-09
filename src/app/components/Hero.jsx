@@ -12,10 +12,10 @@ export default function Hero({ nama, tagline }) {
         className="h-40 w-40 shrink-0 rounded-full border-4 border-aksen object-cover"
       />
       <div>
-        <h1 className="text-3xl font-bold text-utama dark:text-sky-200 md:text-4xl">
+        <h1 className="text-3xl font-bold text-primary md:text-4xl">
           Halo, saya {nama}!
         </h1>
-        <p className="mt-3 text-base text-gray-600 dark:text-gray-300">{tagline}</p>
+        <p className="mt-3 text-base text-muted-foreground">{tagline}</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
           <a
             href="#tentang"
@@ -25,7 +25,7 @@ export default function Hero({ nama, tagline }) {
           </a>
           <a
             href="#keahlian"
-            className="rounded-lg border border-gray-400 dark:border-slate-500 px-5 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 transition-colors hover:bg-white dark:hover:bg-slate-700"
+            className="rounded-lg border border-input px-5 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-accent"
           >
             Lihat Keahlian
           </a>

@@ -6,7 +6,7 @@ import SkillCard from "@/app/components/SkillCard";
 const levels = ["Semua", "Dasar", "Menengah", "Mahir"];
 
 const tombolBiasa =
-  "rounded-full border border-utama dark:border-sky-200 px-4 py-1 text-sm font-semibold text-utama dark:text-sky-200";
+  "rounded-full border border-primary px-4 py-1 text-sm font-semibold text-primary";
 const tombolAktif =
   "rounded-full border border-aksen bg-aksen px-4 py-1 text-sm font-semibold text-white";
 
@@ -31,7 +31,7 @@ export default function FilterKeahlian({ skills }) {
           </button>
         ))}
       </div>
-      <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
+      <p className="mb-4 text-sm text-muted-foreground">
         Menampilkan {hasil.length} keahlian
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">

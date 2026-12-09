@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const kelasInput =
-  "mt-1 w-full rounded-lg border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-2";
+  "mt-1 w-full rounded-lg border border-input bg-card p-2";
 
 function validasiForm(form) {
   const errorBaru = {};
@@ -161,7 +161,7 @@ export default function FormKontak() {
       >
         Kirim Pesan
       </button>
-      <p className="border-t border-gray-100 dark:border-slate-700 pt-3 text-xs text-gray-500 dark:text-gray-400">
+      <p className="border-t border-border pt-3 text-xs text-muted-foreground">
         *Formulir belum mengirim pesan. Pengiriman pesan dipelajari di Minggu
         15.
       </p>

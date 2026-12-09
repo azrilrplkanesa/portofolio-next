@@ -2,7 +2,9 @@ import Link from "next/link";
 import Hero from "@/app/components/Hero";
 import FilterKeahlian from "@/app/components/FilterKeahlian";
 import ProyekCard from "@/app/components/ProyekCard";
-import { proyek } from "@/data/proyek";
+import { supabase } from "@/lib/supabase";
+import { buttonVariants } from "@/components/ui/button";
+import { proyek as proyekLokal } from "@/data/proyek";
 
 const skills = [
   { nama: "HTML", level: "Menengah" },
@@ -12,9 +14,16 @@ const skills = [
   { nama: "JavaScript", level: "Dasar" },
 ];
 
-const proyekTerbaru = proyek.slice(-3);
+export default async function Home() {
+  const { data: proyekTerbaru, error } =
+    process.env.NODE_ENV === "development"
+      ? { data: proyekLokal.slice(0, 3), error: null }
+      : await supabase
+          .from("projects")
+          .select("*")
+          .order("created_at", { ascending: true })
+          .limit(3);
 
-export default function Home() {
   return (
     <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-10">
       <Hero
@@ -26,20 +35,30 @@ export default function Home() {
         id="keahlian"
         className="scroll-mt-6"
       >
-        <h2 className="mb-4 text-xl font-bold text-black dark:text-white">Keahlian</h2>
+        <h2 className="mb-4 text-xl font-bold text-foreground">Keahlian</h2>
         <FilterKeahlian skills={skills} />
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-bold text-utama dark:text-sky-200">Proyek Terbaru</h2>
+        <h2 className="mb-4 text-2xl font-bold text-primary">Proyek Terbaru</h2>
         <div className="grid gap-6 md:grid-cols-3">
-          {proyekTerbaru.map((item) => (
-            <ProyekCard key={item.slug} proyek={item} />
-          ))}
+          {error ? (
+            <p className="col-span-full rounded-xl border border-dashed border-input p-6 text-center text-aksen">
+              Proyek terbaru gagal dimuat: {error.message}
+            </p>
+          ) : proyekTerbaru?.length ? (
+            proyekTerbaru.map((item) => (
+              <ProyekCard key={item.slug} proyek={item} />
+            ))
+          ) : (
+            <p className="col-span-full rounded-xl border border-dashed border-input p-6 text-center text-muted-foreground">
+              Belum ada proyek terbaru.
+            </p>
+          )}
         </div>
         <Link
           href="/proyek"
-          className="mt-6 inline-block rounded-lg bg-utama px-5 py-2 font-semibold text-white"
+          className={buttonVariants({ size: "lg", className: "mt-6" })}
         >
           Lihat semua proyek
         </Link>
