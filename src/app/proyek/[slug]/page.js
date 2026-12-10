@@ -45,7 +45,7 @@ export default async function DetailProyek({ params }) {
     <main className="mx-auto max-w-3xl px-4 py-10">
       <Link
         href="/proyek"
-        className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground hover:underline"
+        className="mb-4 inline-flex items-center gap-2 text-sm text-aksen hover:underline"
       >
         ← Kembali ke daftar proyek
       </Link>

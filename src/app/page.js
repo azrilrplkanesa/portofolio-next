@@ -5,6 +5,8 @@ import ProyekCard from "@/app/components/ProyekCard";
 import { supabase } from "@/lib/supabase";
 import { buttonVariants } from "@/components/ui/button";
 
+export const revalidate = 60;
+
 export default async function Home() {
   const { data: skills, error: skillsError } = await supabase
     .from("skills")
@@ -13,7 +15,8 @@ export default async function Home() {
   const { data: proyekTerbaru, error } = await supabase
     .from("projects")
     .select("*")
-    .order("created_at", { ascending: false })
+    .order("minggu", { ascending: true })
+    .order("id", { ascending: true })
     .limit(3);
 
   return (
@@ -32,8 +35,12 @@ export default async function Home() {
           <p className="rounded-xl border border-dashed border-input p-6 text-center text-aksen">
             Data keahlian gagal dimuat: {skillsError.message}
           </p>
+        ) : !skills?.length ? (
+          <p className="rounded-xl border border-dashed border-input p-6 text-center text-muted-foreground">
+            Belum ada data keahlian. Tambahkan data ke tabel skills di Supabase.
+          </p>
         ) : (
-          <FilterKeahlian skills={skills ?? []} />
+          <FilterKeahlian skills={skills} />
         )}
       </section>
 

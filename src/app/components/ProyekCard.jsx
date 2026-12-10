@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { 
+import {
   Card,
   CardDescription,
   CardHeader,
@@ -31,7 +31,14 @@ export default function ProyekCard({ proyek }) {
         <CardHeader>
           <div className="flex flex-wrap gap-2">
             {kategori.map((item) => (
-              <Badge key={item} variant="secondary">
+              <Badge
+                key={item}
+                variant={
+                  ["html", "css", "javascript"].includes(item.toLowerCase())
+                    ? item.toLowerCase()
+                    : "secondary"
+                }
+              >
                 {item}
               </Badge>
             ))}
